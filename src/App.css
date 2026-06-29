@@ -23,7 +23,7 @@
 /* Utility classes for paragraph styling */
 @utility p-base {
     font-family: var(--font-SpaceMono);
-    font-size: 1.2rem;
+    font-size: 1rem;
     line-height: 1.5rem;
     font-weight: 400;
 }
@@ -73,7 +73,7 @@
     --radius-box: 0.5rem;
     --size-selector: 0.25rem;
     --size-field: 0.25rem;
-    --border: 1px;
+    --border: 0px;
     --depth: 0rem;
     --noise: 0rem;
 }
