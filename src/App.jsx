@@ -1,13 +1,8 @@
 import "./App.css";
-import {
-  RiHeartFill,
-  RiGoogleFill,
-  RiMoneyDollarBoxFill,
-  RiNumbersLine,
-} from "@remixicon/react";
+import { RiHeartFill, RiMoneyDollarBoxFill } from "@remixicon/react";
 import { Camera } from "lucide-react";
 import { useState } from "react";
-
+import { Form } from "./components/Form.jsx";
 function App() {
   let [count, setCount] = useState(0);
   const [name, setName] = useState("John");
@@ -16,7 +11,9 @@ function App() {
     //I can
     setCount(count + 1);
   };
-
+  const resetCount = () => {
+    setCount(0);
+  };
   const handleChange = (e) => {
     setName(e.target.value);
   };
@@ -47,37 +44,16 @@ function App() {
         <RiMoneyDollarBoxFill size={24} className="text-base-content" />
       </button>
       {/*Control fill */}
-
-      <form
-        action="#"
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-2 items-start justify-center border border-base-300 p-4"
+      <Form
+        handleChecked={handlChecked}
+        handleSubmit={handleSubmit}
+        handleChange={handleChange}
+        checked={checked}
+        name={name}
+        resetCount={resetCount}
       >
-        <input
-          type="text"
-          name="text"
-          id="text"
-          className="input border p-base"
-          value={name}
-          onChange={handleChange}
-        />
-        Accept the conditions
-        <input
-          type="checkbox"
-          onChange={handlChecked}
-          checked={checked}
-          className="checkbox border"
-        />
-        <div className={`${checked === true ? "aura" : ""} w-full`}>
-          <button
-            type="submit"
-            disabled={!checked}
-            className={`btn btn-primary w-full p-base`}
-          >
-            Submit form
-          </button>
-        </div>
-      </form>
+        <p>The children</p>
+      </Form>
       <hr className="border-base-300 w-full" />
     </div>
   );
